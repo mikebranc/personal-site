@@ -1,6 +1,9 @@
-# https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
+Allow: /
 
-# Plain-text summary for LLMs and AI crawlers: /llms.txt
-# See https://llmstxt.org/
+Sitemap: https://www.michaelbranconier.com/sitemap-index.xml
+
+# Plain-text / markdown versions of this site for LLMs and agents:
+#   /llms.txt       site summary (https://llmstxt.org)
+#   /llms-full.txt  summary + full text of every blog post
+#   /blog/<slug>.md any post as raw markdown

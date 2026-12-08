@@ -1,0 +1,67 @@
+# Projects, in display order. Set `hidden: true` to keep one in the file but off the site.
+
+- id: the-story-of-us
+  name: The Story of Us
+  url: https://thestoryofus.love/
+  description: Turn photos into an AI generated love poem + slideshow
+  skills: [NextJS, FastAPI, LLMs, Vision Models]
+
+- id: patrick-properties
+  name: Patrick Properties
+  url: https://www.patrickpropertiesmadison.com/
+  description: A full stack website for a property owner/manager that includes an admin portal to manage properties, requests and notifications
+  skills: [NextJS, Vercel, PostgreSQL, Serverless]
+
+- id: should-i-go-to-school
+  name: Should I go To School?
+  url: https://www.shouldigotoschool.com/
+  description: A simple calculator to calculate the true cost of college
+  skills: [Nextjs, TypeScript, shadcn]
+
+- id: study-buddy
+  name: Study Buddy
+  url: https://youtu.be/1C56GHytjfM?si=QAP5p7bShC7QiJTx
+  description: Use AI to share your screen and get homework help
+  skills: [LiveKit, OpenAI, Python]
+
+- id: comp-crunch
+  name: Comp Crunch (Live App)
+  url: https://www.compcrunch.com/
+  description: A chrome extension that allows users to export data from Zillow
+  skills: [React, Chrome Extension]
+
+- id: smart-intake
+  name: Smart Intake
+  url: https://drive.google.com/file/d/1OS5fySWRzfcBmNQKfG8dr0uR5Ryydpm2/view
+  description: AI-powered phone system that automates legal client intake
+  skills: [Langchain, NextJS, Twilio, FastAPI, OpenAI]
+
+- id: cre-data-extractor
+  name: CRE Data Extractor
+  url: https://credataextractor.com/
+  description: Extract rent roll data from an image and export as a CSV using AI
+  skills: [AI, Next.js, FastAPI, Postgres]
+
+- id: langchain-python-js
+  name: Langchain Python-JS (Tutorial)
+  url: https://levelup.gitconnected.com/use-the-python-langchain-library-in-a-javascript-application-bfbdbc8c59fe
+  description: A tutorial teaching developers how to leverage the python LangChain library with javascript via a flask server
+  skills: [LangChain, Javascript, Python, Tutorial]
+
+- id: zillow-chrome-extension-tutorial
+  name: Zillow Chrome Extension (Tutorial)
+  url: https://medium.com/@michaelbranconier/creating-a-zillow-chrome-extension-with-react-part-1-76f75bcada3e
+  description: Zillow Chrome extension created for a tutorial I created. Functionality is similar to Comp Crunch but not as complex
+  skills: [Chrome Extension, React, Tutorial]
+
+- id: wyldcards
+  name: WyldCards
+  url: https://youtu.be/qvTyovH9-Q4?si=28JaerZR3iT4FBLo
+  description: A full stack NFC business card app. Users can create accounts, sync them with their NFC device and connect with friends
+  skills: [React, Firebase, Javascript, Next.js]
+
+- id: ai-listing-description-generator
+  name: AI Listing Description Generator
+  url: https://github.com/mikebranc/listing-description-app/tree/master
+  description: Uses OpenAI's vision and completions API to accept a listing image and details and generate a listing description
+  skills: [React, AI]

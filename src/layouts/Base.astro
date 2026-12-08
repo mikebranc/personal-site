@@ -1,0 +1,97 @@
+---
+import "../styles/global.css";
+import Icon from "../components/Icon.astro";
+import { site } from "../data/site";
+import { personJsonLd } from "../lib/content";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Markdown version of this page, advertised to agents via <link rel="alternate">. */
+  markdownHref?: string;
+  ogType?: string;
+}
+const {
+  title = `${site.name} — ${site.title}`,
+  description = site.description,
+  markdownHref = "/llms.txt",
+  ogType = "profile",
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/mb-favicon.ico" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#0a0a0c" />
+
+    <!-- Plain-text / markdown versions for LLMs and agents -->
+    <link rel="alternate" type="text/markdown" title="Markdown version of this page" href={markdownHref} />
+    <link rel="alternate" type="text/plain" title="LLM-readable site summary" href="/llms.txt" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${site.url}/headshot.jpg`} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content={site.socials.twitterHandle} />
+    <meta name="twitter:creator" content={site.socials.twitterHandle} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personJsonLd())} />
+    <slot name="head" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+    <!-- Google tag (gtag.js) -->
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-HF27KB5V3Z"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-HF27KB5V3Z');
+    </script>
+  </head>
+  <body>
+    <div class="mn-root">
+      <div class="mn-wrap">
+        <nav class="mn-nav">
+          <a href="/" class="mn-brand"><span class="mn-brand-dot"></span>MB</a>
+          <div class="links">
+            <a href="/blog">Blog</a>
+            <a href={site.consultingUrl} target="_blank" rel="noopener noreferrer">Consulting</a>
+          </div>
+        </nav>
+
+        <main>
+          <slot />
+        </main>
+
+        <footer class="mn-footer">
+          <div class="mn-footer-left">
+            Reach out: <strong>{site.email}</strong>
+          </div>
+          <div class="mn-socials">
+            <a href={site.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" /></a>
+            <a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+            <a href={site.socials.twitter} target="_blank" rel="noopener noreferrer" aria-label="Twitter/X"><Icon name="twitter" /></a>
+            <a href={`mailto:${site.email}`} aria-label="Email"><Icon name="mail" /></a>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

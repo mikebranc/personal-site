@@ -1,0 +1,89 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import Icon from "../components/Icon.astro";
+import { Content as About } from "../content/about.md";
+import { site, education } from "../data/site";
+import { getExperience, getProjects, fmtYearMonth } from "../lib/content";
+
+const jobs = await getExperience();
+const projects = await getProjects();
+
+// Tiny inline-markdown renderer for the one-line hero sub: only [text](url) links.
+const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const subHtml = escape(site.sub).replace(
+  /\[([^\]]+)\]\(([^)]+)\)/g,
+  '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>',
+);
+---
+<Base>
+  <header class="mn-hero">
+    <div class="mn-hero-row">
+      <img src="/headshot.jpg" alt={site.name} class="mn-portrait" width="60" height="60" />
+      <div class="mn-hero-meta">
+        <div>{site.name} · {site.location} · {site.title}</div>
+      </div>
+    </div>
+    <h1 class="mn-headline">
+      {site.headline} <span class="accent">{site.headlineAccent}</span>
+    </h1>
+    <p class="mn-sub" set:html={subHtml} />
+  </header>
+
+  <Section num="01" title="About" id="about" open>
+    <div class="mn-about"><About /></div>
+  </Section>
+
+  <Section num="02" title="Experience" id="experience">
+    <div class="mn-timeline">
+      {jobs.map(({ data: job }) => (
+        <div class="mn-job">
+          <div class="mn-job-date">
+            {fmtYearMonth(job.start).toUpperCase()}<br />
+            {job.end ? fmtYearMonth(job.end).toUpperCase() : "PRESENT"}
+          </div>
+          <div>
+            <h3 class="mn-job-pos" style="margin-top:0">{job.position}</h3>
+            <div class="mn-job-co">
+              {job.company}
+              <span class="loc">{job.location}{job.seasonal ? " · seasonal" : ""}</span>
+            </div>
+            <ul class="mn-job-desc">
+              {job.bullets.map((b) => <li>{b}</li>)}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section num="03" title="Projects" id="projects">
+    <div class="mn-proj-list">
+      {projects.map(({ data: p }) => (
+        <a href={p.url} target="_blank" rel="noopener noreferrer" class="mn-proj">
+          <div>
+            <div class="mn-proj-name">{p.name}</div>
+            <div class="mn-proj-desc">{p.description}</div>
+            <div class="mn-proj-skills">{p.skills.map((s) => <span>{s}</span>)}</div>
+          </div>
+          <div class="mn-proj-right">
+            {p.year && <div class="mn-proj-year">{p.year}</div>}
+            <div class="mn-proj-arrow"><Icon name="arrow" /></div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </Section>
+
+  <Section num="04" title="Education" id="education">
+    <h3 class="mn-edu-school">{education.school}</h3>
+    <div class="mn-edu-meta">{education.location} · {education.graduated}</div>
+    <div class="mn-edu-degree">{education.degree}</div>
+    <div class="mn-edu-degree minor">{education.minor}</div>
+    <div class="mn-edu-honor">{education.honors}</div>
+    <div class="mn-edu-awards-title">Awards</div>
+    <ul class="mn-edu-awards">
+      {education.awards.map((a) => <li>{a}</li>)}
+    </ul>
+  </Section>
+</Base>

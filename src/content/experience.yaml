@@ -1,0 +1,64 @@
+# Work history, newest first. Rendered on the home page, in /llms.txt, and in JSON-LD.
+# start/end are YYYY-MM (or YYYY-MM-DD). Omit `end` for a current role.
+
+- id: galileo
+  position: Forward Deployed Engineer
+  company: Galileo (Acquired by Cisco, 2026)
+  location: Madison, WI (Remote)
+  start: "2025-07"
+  bullets:
+    - One of the earliest Forward Deployed Engineer hires, helping build the enterprise customer motion that led to Cisco's announced acquisition of Galileo in April 2026
+    - Served as lead technical partner for strategic enterprise accounts including multiple Fortune 50 banks and Fortune 100 enterprises, implementing real-time AI observability and guardrailing across production LLM and agentic systems
+    - Rebuilt and now maintain the company's flagship demo application, which has served as the backbone of customer-facing demos since Fall 2025. Standardized and modularized the codebase so Sales Engineers could customize it per domain or prospect, directly supporting a series of top-tier enterprise logo closes
+    - Helped raise the Field Engineering team's product fluency by authoring technical documentation, hosting customer and community webinars, and partnering with teammates on complex enterprise engagements
+    - Pushed the platform to its limits to unblock enterprise customer requirements, contributing fixes and feature work directly to the codebase while building deep expertise in AI observability, offline evaluation, and LLM guardrailing
+
+- id: mycase
+  position: Software Engineer, AI
+  company: MyCase
+  location: Los Angeles, CA (Remote)
+  start: "2022-05"
+  end: "2025-08"
+  bullets:
+    - Leveraged React, TypeScript, and Ruby on Rails to develop and implement robust features for our application
+    - Helped bring attention to generative AI within our organization and worked on our application's first AI features including a legal document summarizer and AI-powered text editing features
+    - Conducted comprehensive code reviews, ensuring the quality and efficiency of our team's output
+    - Collaborated closely with cross-functional colleagues in weekly grooming and biweekly planning meetings to discuss product and technical considerations
+    - Played a key role on the team responsible for integrating our software with a court case deadline generation service and the team responsible for introducing a new product that bridges the gap between legal payments and legal practice management
+    - Introduced generative AI to our engineering team, building a support chatbot, leading educational sessions, and winning our internal hackday (once with a general chat agent for our application and another time with AI-powered phone system that automates legal client intake)
+
+- id: alden-pacific
+  position: Director of Operations & Partner
+  company: Alden Pacific Investments
+  location: Santa Monica, CA
+  start: "2020-01"
+  end: "2022-04"
+  bullets:
+    - Took investment real estate brokerage from $0-$100+mm in transaction volume and $2mm in gross commission in 18 months to get acquired by one of the top brokerages in the nation
+    - Configured, designed, and implemented the company database (salesforce), marketing engine (pardot), website, financial models and relevant 3rd party softwares
+    - Developed infrastructure to track and manage sales team's performance and forecast potential revenue in salesforce
+    - Hired and managed the brokerage support staff which consisted of two analysts and a marketing coordinator
+    - Oversaw all support in the real estate transaction process including market analysis, underwriting, listing marketing, and the escrow process
+
+- id: griddy
+  position: Business Analyst Intern
+  company: Griddy Energy
+  location: Playa Vista, CA
+  start: "2019-09"
+  end: "2020-01"
+  bullets:
+    - Used python and excel to extract, clean, and analyze data to generate valuable business insights for a wholesale energy company
+    - Shared key findings in reports with the rest of the staff through emails and group meetings
+    - Automated the majority of my reporting tasks using python and SQL
+
+- id: catalina-island-camps
+  position: Cabin Counselor & Sailing Instructor
+  company: Catalina Island Camps
+  location: Avalon, CA
+  seasonal: true
+  start: "2018-05"
+  end: "2019-07"
+  bullets:
+    - Led groups of 3rd-10th grade boys for 1-2-week sessions in various activities
+    - Taught groups of campers how to sail
+    - Resolved disputes between campers and ensured their safety at activities

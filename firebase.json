@@ -1,23 +1,17 @@
 {
   "hosting": {
     "public": "build",
-    "ignore": [
-      "firebase.json",
-      "**/.*",
-      "**/node_modules/**"
-    ],
-    "rewrites": [
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "cleanUrls": true,
+    "headers": [
       {
-        "source": "/llms.txt",
-        "function": "llmsTxt"
+        "source": "**/*.md",
+        "headers": [{ "key": "Content-Type", "value": "text/markdown; charset=utf-8" }]
       },
       {
-        "source": "**",
-        "destination": "/index.html"
+        "source": "/llms*.txt",
+        "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
       }
     ]
-  },
-  "functions": {
-    "source": "functions"
   }
 }

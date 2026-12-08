@@ -1,0 +1,15 @@
+---
+interface Props { num: string; title: string; open?: boolean; id?: string }
+import Icon from "./Icon.astro";
+const { num, title, open = false, id } = Astro.props;
+---
+<details class="mn-section" open={open} id={id}>
+  <summary class="mn-sec-btn">
+    <span class="mn-sec-num">{num}</span>
+    <h2 class="mn-sec-title" style="margin:0">{title}</h2>
+    <Icon name="chevron" class="mn-sec-chev" />
+  </summary>
+  <div class="mn-sec-body">
+    <slot />
+  </div>
+</details>

@@ -1,0 +1,27 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import { site } from "../../data/site";
+import { getPosts, postUrl, fmtDate, isoDate } from "../../lib/content";
+
+const posts = await getPosts();
+---
+<Base title={`Blog — ${site.name}`} description={site.blogTagline} ogType="website">
+  <header class="mn-hero blog-hero">
+    <h1 class="mn-headline">Blog</h1>
+    <p class="mn-sub">{site.blogTagline}</p>
+  </header>
+
+  <div class="blog-list">
+    {posts.length === 0 && <p class="mn-p">No posts yet.</p>}
+    {posts.map((post) => (
+      <a href={postUrl(post)} class="blog-row">
+        <div>
+          <div class="blog-row-title">{post.data.title}</div>
+          <time class="blog-row-date" datetime={isoDate(post.data.date)}>{fmtDate(post.data.date)}</time>
+        </div>
+        <div class="blog-row-arrow"><Icon name="arrow" /></div>
+      </a>
+    ))}
+  </div>
+</Base>
